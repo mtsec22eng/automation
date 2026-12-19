@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MT section 22 — UNIQUE VERSE STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Crisp white-cream light theme */
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-2: #f8f5ef;
+      --surface-hover: #f1ece2;
+      --text: #1c2430;
+      --text-secondary: #485260;
+      --muted: #6c7582;
+      --border: #eae4d7;
+      --border-strong: #dcd3c2;
+
+      --accent: #365b7a;
+      --accent-hover: #2b4963;
+      --accent-soft: #eef4f8;
+      --accent-border: #c5d6e4;
+
+      --sage: #386b54;
+      --sage-soft: #edf6f1;
+      --sage-border: #c1ddd0;
+
+      --sand: #8b652d;
+      --sand-soft: #faf3e6;
+      --sand-border: #e6d6ba;
+
+      --purple: #575a82;
+      --purple-soft: #f1f1f8;
+      --purple-border: #d2d3e8;
+
+      --teal: #376970;
+      --teal-soft: #edf6f7;
+      --teal-border: #c1dde0;
+
+      --move: #695542;
+      --move-soft: #f6f2ed;
+      --move-border: #dfd4c9;
+
+      --danger: #9c4242;
+      --danger-soft: #fbf0f0;
+      --danger-border: #e9c9c9;
+    }
+
+    html[data-theme="dark"] {
+      /* Previous warm off-white/slate palette kept as soft dark theme */
+      --bg: #232830;
+      --surface: #2c323c;
+      --surface-2: #343b47;
+      --surface-hover: #3d4654;
+      --text: #f3f1ec;
+      --text-secondary: #cfd5de;
+      --muted: #9aa4b2;
+      --border: #3f4856;
+      --border-strong: #4e596b;
+
+      --accent: #7aa3c4;
+      --accent-hover: #8fb4d2;
+      --accent-soft: rgba(122, 163, 196, 0.18);
+      --accent-border: rgba(122, 163, 196, 0.36);
+
+      --sage: #78b397;
+      --sage-soft: rgba(120, 179, 151, 0.18);
+      --sage-border: rgba(120, 179, 151, 0.36);
+
+      --sand: #d4ad70;
+      --sand-soft: rgba(212, 173, 112, 0.18);
+      --sand-border: rgba(212, 173, 112, 0.36);
+
+      --purple: #a5a9d4;
+      --purple-soft: rgba(165, 169, 212, 0.18);
+      --purple-border: rgba(165, 169, 212, 0.36);
+
+      --teal: #76b2ba;
+      --teal-soft: rgba(118, 178, 186, 0.18);
+      --teal-border: rgba(118, 178, 186, 0.36);
+
+      --move: #c4ab93;
+      --move-soft: rgba(196, 171, 147, 0.18);
+      --move-border: rgba(196, 171, 147, 0.36);
+
+      --danger: #de8a8a;
+      --danger-soft: rgba(222, 138, 138, 0.18);
+      --danger-border: rgba(222, 138, 138, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14.5px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num, .mono {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .hidden { display: none !important; }
+
+    /* High-Quality Light Animated Welcome Splash */
+    #welcomeScreen {
+      position: fixed; inset: 0; z-index: 999; overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f5f2eb 45%, #ebe5d8 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    #welcomeScreen.fade-out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .welcome-orb {
+      position: absolute; border-radius: 50%; filter: blur(48px); opacity: 0.55;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .welcome-orb.orb-1 { width: 260px; height: 260px; background: rgba(59, 95, 125, 0.22); top: -60px; left: -60px; }
+    .welcome-orb.orb-2 { width: 220px; height: 220px; background: rgba(63, 111, 89, 0.20); bottom: -40px; right: -40px; animation-delay: 1.5s; }
+    .welcome-orb.orb-3 { width: 180px; height: 180px; background: rgba(143, 106, 52, 0.16); top: 45%; right: 12%; animation-delay: 3s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, -20px) scale(1.08); }
+    }
+    .welcome-card {
+      position: relative; z-index: 2;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(31, 41, 55, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+      border-radius: 20px; padding: 34px 30px; max-width: 420px; width: 100%;
+      animation: splashRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashRise {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .welcome-logo {
+      width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 14px;
+      background: linear-gradient(135deg, #3b5f7d, #3f6f59);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 20px; letter-spacing: 0.5px;
+      box-shadow: 0 10px 24px rgba(59, 95, 125, 0.25);
+      animation: pulseLogo 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(59, 95, 125, 0.22); }
+      50% { transform: scale(1.05); box-shadow: 0 14px 30px rgba(59, 95, 125, 0.34); }
+    }
+    .welcome-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; letter-spacing: 0.8px;
+      background: #eef3f7; color: #3b5f7d; border: 1px solid #c9d7e3;
+      margin-bottom: 10px; font-weight: 600;
+    }
+    .welcome-title { font-size: clamp(24px, 4.5vw, 32px); font-weight: 700; color: #1f2937; }
+    .welcome-sub { color: #5b6573; margin-top: 6px; font-size: 14px; }
+    .welcome-loader {
+      width: 100%; height: 4px; background: #e8e3d9; border-radius: 999px;
+      overflow: hidden; margin-top: 18px;
+    }
+    .welcome-loader-bar {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #3b5f7d, #3f6f59, #8f6a34);
+      animation: loadProgress 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes loadProgress { to { width: 100%; } }
+
+    /* Controls */
+    button, input, select, textarea {
+      font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+    }
+    .btn {
+      border: 1px solid var(--border-strong); border-radius: 7px; padding: 7px 12px; font-weight: 500;
+      cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--surface); color: var(--text); font-size: 13.5px;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent-border); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .btn-danger:hover { background: #f3e2e2; }
+    .btn-ok { background: var(--sage-soft); color: var(--sage); border-color: var(--sage-border); }
+    .btn-sm { padding: 5px 9px; font-size: 13px; border-radius: 6px; }
+
+    /* Auth & Cards */
+    .auth-wrap { max-width: 430px; margin: 36px auto; padding: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04);
+    }
+
+    /* Compact Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 13px;
+      box-shadow: 0 1px 2px rgba(31, 41, 55, 0.03);
+    }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .dash-head h3 { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .dash-blue { border-left-color: var(--accent); }
+    .dash-green { border-left-color: var(--sage); }
+    .dash-amber { border-left-color: var(--sand); }
+    .dash-red { border-left-color: var(--danger); }
+    .dash-purple { border-left-color: var(--purple); }
+    .dash-move { border-left-color: var(--move); }
+    .dash-teal { border-left-color: var(--teal); }
+
+    .inline-drill {
+      margin-top: 10px; padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .inline-drill-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+    }
+
+    /* Notification Drawer Panel (Bell Icon) */
+    .notif-panel {
+      position: fixed; top: 54px; right: 14px; width: min(360px, calc(100vw - 28px));
+      max-height: 70vh; overflow-y: auto; z-index: 80;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 12px;
+      box-shadow: 0 10px 28px rgba(31, 41, 55, 0.14);
+    }
+    .notif-panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .notif-item {
+      font-size: 13.5px; padding: 8px 10px; border-radius: 7px;
+      background: var(--surface-2); border-left: 3px solid var(--accent);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .notif-item.join { border-left-color: var(--sage); }
+    .notif-item.leave { border-left-color: var(--sand); }
+    .notif-item.fault { border-left-color: var(--danger); }
+
+    /* Forms */
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 3px; font-weight: 500; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 7px 10px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      font-size: 14px;
+    }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 40px; }
+    .eye-btn {
+      position: absolute; right: 8px; background: transparent; border: none;
+      color: var(--muted); cursor: pointer; padding: 4px 6px; font-size: 15px; line-height: 1;
+    }
+    .eye-btn:hover { color: var(--text); }
+    .forgot-link {
+      background: transparent; border: none; color: var(--accent); font-size: 12.5px;
+      font-weight: 500; cursor: pointer; padding: 0; text-decoration: underline;
+    }
+    .forgot-link:hover { color: var(--accent-hover); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .addr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    @media (max-width: 480px) { .addr-grid { grid-template-columns: 1fr; } }
+
+    /* Topbar & Drawer */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 14px; background: var(--surface); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-weight: 700; font-size: 15.5px; color: var(--text); }
+    .clock-pill {
+      font-size: 12.5px; color: var(--text-secondary); background: var(--surface-2);
+      border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    @media (max-width: 520px) { .clock-pill { display: none; } }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(31, 41, 55, 0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 245px; z-index: 70;
+      background: var(--surface); border-right: 1px solid var(--border); padding: 14px;
+      transform: translateX(-100%); transition: transform 0.22s ease;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .nav-item {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 7px;
+      background: transparent; color: var(--text-secondary); border: none; cursor: pointer;
+      font-size: 13.5px; font-weight: 500; display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-item:hover, .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* Layout & Lists */
+    .container { max-width: 1120px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 8px; font-size: 13px; cursor: pointer; color: var(--text-secondary);
+    }
+    .chip:hover { border-color: var(--accent-border); color: var(--text); background: var(--surface-hover); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .member-jump { cursor: pointer; }
+    .member-jump:hover { border-color: var(--accent-border); background: var(--surface-hover); }
+    .chip strong { color: var(--text); }
+
+    .sick-btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .sick-tag-btn {
+      padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .sick-tag-btn:hover { border-color: var(--danger-border); color: var(--text); }
+    .sick-tag-btn.active { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+
+    .list-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 6px; font-size: 13.5px;
+    }
+    .list-row:last-child { margin-bottom: 0; }
+    .type-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+    }
+
+    /* Clean Official Pills */
+    .pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; font-weight: 600; display: inline-block; border: 1px solid transparent; }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .pill-ok { background: var(--sage-soft); color: var(--sage); border-color: var(--sage-border); }
+    .pill-warn { background: var(--sand-soft); color: var(--sand); border-color: var(--sand-border); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .pill-move { background: var(--move-soft); color: var(--move); border-color: var(--move-border); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .pill-bad { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+
+    .admin-box {
+      margin-top: 10px; padding: 11px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .date-filter-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0 10px;
+    }
+    .date-filter-row .field { margin-bottom: 0; flex: 1; min-width: 130px; }
+    .toggle-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-size: 13.5px; color: var(--text-secondary); }
+    .toggle-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); }
+
+    .section-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+    .sub-muted { font-size: 13px; color: var(--muted); }
+
+    .toast {
+      position: fixed; bottom: 16px; right: 16px; z-index: 120;
+      background: var(--text); color: #ffffff;
+      padding: 9px 14px; border-radius: 8px; font-size: 13.5px;
+      box-shadow: 0 8px 20px rgba(31, 41, 55, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Splash -->
+  <div id="welcomeScreen">
+    <div class="welcome-orb orb-1"></div>
+    <div class="welcome-orb orb-2"></div>
+    <div class="welcome-orb orb-3"></div>
+    <div class="welcome-card">
+      <div class="welcome-logo">MT</div>
+      <div class="welcome-badge">UNIQUE VERSE STUDIO</div>
+      <h1 class="welcome-title">MT section 22</h1>
+      <p class="welcome-sub">(এমটি অটোমেশন)</p>
+      <div class="welcome-loader"><div class="welcome-loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Auth Section -->
+  <section id="authSection" class="auth-wrap hidden">
+    <div class="card">
+      <h2 style="font-size:18px; font-weight:700; margin-bottom:2px;">MT section 22</h2>
+      <p class="sub-muted" style="margin-bottom:12px;">সদস্য লগইন অথবা রেজিস্ট্রেশন করুন (অ্যাডমিন অনুমোদন প্রযোজ্য)</p>
+
+      <div style="display:flex; gap:6px; margin-bottom:12px;">
+        <button id="tabLogin" class="btn btn-primary btn-sm" style="flex:1;">লগইন</button>
+        <button id="tabRegister" class="btn btn-ghost btn-sm" style="flex:1;">রেজিস্টার</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field">
+          <label>ইমেইল (ইউজারনেম)</label>
+          <input type="email" id="authEmail" required placeholder="example@domain.com" />
+        </div>
+        <div class="field">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <label style="margin-bottom:0;">পাসওয়ার্ড</label>
+            <button type="button" id="forgotPasswordBtn" class="forgot-link">পাসওয়ার্ড ভুলে গেছেন?</button>
+          </div>
+          <div class="pass-wrap">
+            <input type="password" id="authPassword" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর" />
+            <button type="button" id="togglePassBtn" class="eye-btn" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন / লুকান">👁️</button>
+          </div>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width:100%;">লগইন করুন</button>
+      </form>
+
+      <div style="margin-top:10px; text-align:center;">
+        <button id="adminQuickBtn" class="btn btn-ghost btn-sm">এডমিন</button>
+      </div>
+      <p id="authMsg" style="color:var(--danger); font-size:12px; margin-top:8px;"></p>
+    </div>
+  </section>
+
+  <!-- Mandatory Onboarding Section -->
+  <section id="onboardingSection" class="auth-wrap hidden">
+    <div class="card">
+      <h2 style="font-size:17px; font-weight:700; margin-bottom:4px;">সদস্যের ব্যক্তিগত তথ্য</h2>
+      <p class="sub-muted" style="margin-bottom:12px;">এই তথ্যগুলো আপনার প্রোফাইল ও তালিকায় সংরক্ষিত থাকবে।</p>
+      <form id="onboardingForm">
+        <div class="addr-grid">
+          <div class="field"><label>সেনা নম্বর</label><input type="text" id="obArmyNo" required placeholder="যেমন: ১২৩৪৫৬৭" /></div>
+          <div class="field">
+            <label>পদবী</label>
+            <select id="obRank" required>
+              <option value="">নির্বাচন করুন</option>
+              <option value="সার্জেন্ট">সার্জেন্ট</option>
+              <option value="কর্পোরাল">কর্পোরাল</option>
+              <option value="ল্যান্স কর্পোরাল">ল্যান্স কর্পোরাল</option>
+              <option value="সৈনিক">সৈনিক</option>
+            </select>
+          </div>
+          <div class="field"><label>নাম</label><input type="text" id="obName" required placeholder="পূর্ণ নাম" /></div>
+          <div class="field"><label>কোম্পানি</label><input type="text" id="obCompany" required placeholder="যেমন: ১নং কোম্পানি" /></div>
+        </div>
+        <div class="field"><label>মোবাইল নাম্বার</label><input type="tel" id="obPhone" required placeholder="017XXXXXXXX" /></div>
+
+        <div class="field">
+          <label style="color:var(--text); font-weight:600; margin-bottom:4px;">সম্পূর্ণ ঠিকানা</label>
+          <div class="addr-grid">
+            <div><label>জেলা</label><input type="text" id="obDistrict" required placeholder="জেলা" /></div>
+            <div><label>উপজেলা/থানা</label><input type="text" id="obUpazila" required placeholder="উপজেলা/থানা" /></div>
+            <div><label>ডাকঘর</label><input type="text" id="obPostOffice" required placeholder="ডাকঘর" /></div>
+            <div><label>গ্রাম/মহল্লা</label><input type="text" id="obVillage" required placeholder="গ্রাম/মহল্লা" /></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>লাইসেন্সসমূহ (না থাকলে "নাই" লিখুন)</label>
+          <div id="licenseInputs">
+            <div class="field"><input type="text" class="license-input" required placeholder="যেমন: জীপ / পিকআপ / ৩টন / নাই" /></div>
+          </div>
+          <button type="button" id="addLicenseBtn" class="btn btn-ghost btn-sm">+ অ্যাড মোর লাইসেন্স</button>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">তথ্য সংরক্ষণ করুন</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pending Approval Screen -->
+  <section id="pendingSection" class="auth-wrap hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="font-size:17px; font-weight:700; margin-bottom:6px;">অনুমোদনের অপেক্ষায়</h2>
+      <p class="sub-muted" style="margin-bottom:14px;">আপনার রেজিস্ট্রেশন জমা হয়েছে। অ্যাডমিন অনুমোদন করলে মূল সিস্টেমে প্রবেশ করতে পারবেন।</p>
+      <button id="pendingLogoutBtn" class="btn btn-ghost">লগআউট</button>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" class="btn btn-ghost btn-sm" aria-label="মেনু">☰</button>
+        <div class="brand-title">MT section 22</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <div id="liveClock" class="clock-pill num">লোড হচ্ছে...</div>
+        <button id="themeToggleBtn" class="btn btn-sm" aria-label="থিম পরিবর্তন" title="লাইট / ডার্ক থিম">🌙</button>
+        <button id="notifBtn" class="btn btn-sm" aria-label="নোটিফিকেশন">🔔 <span id="notifCount" class="num">0</span></button>
+      </div>
+    </header>
+
+    <!-- Pure Notification Panel (opens ONLY notifications, never navigates to notepad) -->
+    <div id="notifPanel" class="notif-panel hidden">
+      <div class="notif-panel-head">
+        <strong style="font-size:13.5px;">নোটিফিকেশন</strong>
+        <button type="button" id="closeNotifPanel" class="btn btn-ghost btn-sm">বন্ধ</button>
+      </div>
+      <div id="notifPanelBody"></div>
+    </div>
+
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="drawer" class="drawer">
+      <div style="font-weight:700; font-size:14px; padding:2px 8px 8px; border-bottom:1px solid var(--border); color:var(--text);">নেভিগেশন</div>
+      <button class="nav-item active" data-view="dashboard">ড্যাশবোর্ড</button>
+      <button class="nav-item" data-view="members">এমটি সদস্য</button>
+      <button class="nav-item" data-view="leave">ছুটির তালিকা</button>
+      <button class="nav-item" data-view="sick">অসুস্থ তালিকা</button>
+      <button class="nav-item" data-view="course">কোর্স/ক্যাডার</button>
+      <button class="nav-item" data-view="move">মুভ/এটাচট</button>
+      <button class="nav-item" data-view="vehicles">গাড়ির তালিকা</button>
+      <button class="nav-item" data-view="faults">গাড়ির ত্রুটি নোটপ্যাড</button>
+      <button class="nav-item" data-view="myProfile">আমার প্রোফাইল</button>
+      <button id="adminNavBtn" class="nav-item hidden" data-view="admin">অ্যাডমিন প্যানেল</button>
+      <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border);">
+        <button id="logoutBtn" class="btn btn-danger btn-sm" style="width:100%;">লগআউট</button>
+      </div>
+    </aside>
+
+    <main class="container">
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view">
+        <div class="dash-grid">
+          <div class="dash-card dash-blue">
+            <div class="dash-head">
+              <h3>মোট জনবল</h3>
+              <span id="totalManpowerBadge" class="pill pill-blue num">0</span>
+            </div>
+            <div id="rankStats" class="stat-row"></div>
+            <div id="drill-total" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-green">
+            <div class="dash-head">
+              <h3>হাজির জনবল</h3>
+              <span id="presentManpowerBadge" class="pill pill-ok num">0</span>
+            </div>
+            <div id="presentRankStats" class="stat-row"></div>
+            <div id="drill-present" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-amber">
+            <div class="dash-head">
+              <h3>ছুটিতে আছে</h3>
+              <span id="leaveTotalBadge" class="pill pill-warn num">0</span>
+            </div>
+            <div id="leaveStats" class="stat-row"></div>
+            <div id="drill-leave" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-red">
+            <div class="dash-head">
+              <h3>অসুস্থ</h3>
+              <span id="sickTotalBadge" class="pill pill-bad num">0</span>
+            </div>
+            <div id="sickStats" class="stat-row"></div>
+            <div id="drill-sick" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-purple">
+            <div class="dash-head">
+              <h3>কোর্স/ক্যাডার</h3>
+              <span id="courseTotalBadge" class="pill pill-purple num">0</span>
+            </div>
+            <div id="courseStats" class="stat-row"></div>
+            <div id="drill-course" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-move">
+            <div class="dash-head">
+              <h3>মুভ/এটাচট</h3>
+              <span id="moveTotalBadge" class="pill pill-move num">0</span>
+            </div>
+            <div id="moveStats" class="stat-row"></div>
+            <div id="drill-move" class="inline-drill hidden"></div>
+          </div>
+
+          <div class="dash-card dash-teal">
+            <div class="dash-head">
+              <h3>মোট গাড়ি ও অবস্থা</h3>
+              <span id="totalVehiclesBadge" class="pill pill-teal num">0</span>
+            </div>
+            <div id="vehicleStats" class="stat-row"></div>
+            <div id="drill-vehicle" class="inline-drill hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Members -->
+      <section id="view-members" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">এমটি সদস্য</h3>
+          <div id="membersList"></div>
+        </div>
+        <div id="memberProfileModalCard" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 id="modalMemberTitle" style="font-size:15px; font-weight:700;">প্রোফাইল</h3>
+            <button id="closeMemberModal" class="btn btn-ghost btn-sm">বন্ধ</button>
+          </div>
+          <div id="modalMemberBody"></div>
+        </div>
+      </section>
+
+      <!-- Leave List -->
+      <section id="view-leave" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">ছুটির তালিকা ও হিস্ট্রি</h3>
+          <div id="leavePageList"></div>
+        </div>
+      </section>
+
+      <!-- Sick List -->
+      <section id="view-sick" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">অসুস্থ সদস্যদের তালিকা</h3>
+          <div id="sickPageList"></div>
+        </div>
+      </section>
+
+      <!-- Course List -->
+      <section id="view-course" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">কোর্স/ক্যাডারে গমনরত সদস্যগণ</h3>
+          <div id="coursePageList"></div>
+        </div>
+      </section>
+
+      <!-- Move/Attached List -->
+      <section id="view-move" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">মুভ / এটাচট সদস্যগণ</h3>
+          <div id="movePageList"></div>
+        </div>
+      </section>
+
+      <!-- Vehicles -->
+      <section id="view-vehicles" class="view hidden">
+        <div id="adminVehicleControls" class="card hidden">
+          <h3 class="section-title">গাড়ির প্রকার ও গাড়ি যুক্ত করুন (অ্যাডমিন)</h3>
+          <div class="grid-2">
+            <form id="addTypeForm" style="display:flex; gap:6px;">
+              <input type="text" id="newVehicleType" required placeholder="নতুন প্রকার (জীপ, পিকআপ, ৩টন)" style="flex:1; padding:7px 10px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);" />
+              <button type="submit" class="btn btn-primary btn-sm">যোগ</button>
+            </form>
+            <form id="addVehicleForm" style="display:flex; flex-wrap:wrap; gap:6px;">
+              <select id="vehTypeSelect" required style="padding:7px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);"></select>
+              <input type="text" id="vehNumber" required placeholder="নম্বর" style="flex:1; min-width:95px; padding:7px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);" />
+              <input type="text" id="vehName" required placeholder="নাম" style="flex:1; min-width:95px; padding:7px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);" />
+              <select id="vehStatus" style="padding:7px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
+                <option value="সচল">সচল</option>
+                <option value="মেরামতযোগ্য">মেরামতযোগ্য</option>
+                <option value="ওয়ার্কশপ ভর্তি">ওয়ার্কশপ ভর্তি</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">গাড়ি যোগ</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">গাড়ির তালিকা</h3>
+          <div id="vehiclesList"></div>
+        </div>
+      </section>
+
+      <!-- Faults -->
+      <section id="view-faults" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">গাড়ির ত্রুটি নোটপ্যাড</h3>
+          <form id="faultForm" style="display:grid; gap:8px;">
+            <select id="faultVehicleSelect" required style="padding:8px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);"></select>
+            <textarea id="faultDesc" rows="3" required placeholder="গাড়ি চালানোর সময় যে ত্রুটি পেয়েছেন তা লিখুন..."></textarea>
+            <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">ত্রুটি রিপোর্ট জমা দিন</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 class="section-title">চলমান ও মেরামতকৃত ত্রুটির হিস্ট্রি</h3>
+          <div id="faultsList"></div>
+        </div>
+      </section>
+
+      <!-- My Profile -->
+      <section id="view-myProfile" class="view hidden">
+        <div class="card" style="max-width:620px;">
+          <h3 class="section-title">আমার প্রোফাইল</h3>
+          <form id="myProfileForm"></form>
+          <div id="myAdminSelfControls" class="admin-box hidden"></div>
+          <div id="myLeaveCourseSummary" class="admin-box"></div>
+        </div>
+      </section>
+
+      <!-- Admin Panel -->
+      <section id="view-admin" class="view hidden">
+        <div class="card">
+          <h3 class="section-title">ম্যানুয়ালি নতুন সদস্য যোগ করুন</h3>
+          <p class="sub-muted" style="margin-bottom:8px;">সব তথ্য বাধ্যতামূলক নয়—যা সংগ্রহে আছে তাই দিয়ে সংরক্ষণ করুন।</p>
+          <form id="manualAddMemberForm">
+            <div class="addr-grid">
+              <div class="field"><label>সেনা নম্বর (ঐচ্ছিক)</label><input type="text" id="manArmyNo" placeholder="সেনা নম্বর" /></div>
+              <div class="field">
+                <label>পদবী (ঐচ্ছিক)</label>
+                <select id="manRank">
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="সার্জেন্ট">সার্জেন্ট</option>
+                  <option value="কর্পোরাল">কর্পোরাল</option>
+                  <option value="ল্যান্স কর্পোরাল">ল্যান্স কর্পোরাল</option>
+                  <option value="সৈনিক">সৈনিক</option>
+                </select>
+              </div>
+              <div class="field"><label>নাম (ঐচ্ছিক)</label><input type="text" id="manName" placeholder="পূর্ণ নাম" /></div>
+              <div class="field"><label>কোম্পানি (ঐচ্ছিক)</label><input type="text" id="manCompany" placeholder="কোম্পানি" /></div>
+              <div class="field"><label>মোবাইল নাম্বার (ঐচ্ছিক)</label><input type="tel" id="manPhone" placeholder="017XXXXXXXX" /></div>
+              <div class="field"><label>লাইসেন্স (ঐচ্ছিক)</label><input type="text" id="manLicenses" placeholder="যেমন: জীপ, ৩টন" /></div>
+              <div class="field"><label>জেলা (ঐচ্ছিক)</label><input type="text" id="manDistrict" placeholder="জেলা" /></div>
+              <div class="field"><label>উপজেলা/থানা (ঐচ্ছিক)</label><input type="text" id="manUpazila" placeholder="উপজেলা/থানা" /></div>
+              <div class="field"><label>ডাকঘর (ঐচ্ছিক)</label><input type="text" id="manPostOffice" placeholder="ডাকঘর" /></div>
+              <div class="field"><label>গ্রাম/মহল্লা (ঐচ্ছিক)</label><input type="text" id="manVillage" placeholder="গ্রাম/মহল্লা" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px;">সদস্য যুক্ত করুন</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">সকল সদস্য ব্যবস্থাপনা</h3>
+          <div id="adminUsersList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged, sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      addDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCRm13gO7t7ih9-w5_8nGkWyatETAH2nqw",
+      authDomain: "mt-automation-144e0.firebaseapp.com",
+      projectId: "mt-automation-144e0",
+      storageBucket: "mt-automation-144e0.firebasestorage.app",
+      messagingSenderId: "170496576604",
+      appId: "1:170496576604:web:c073e1db01faa548fc6a99"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const RANK_ORDER = { "সার্জেন্ট": 1, "কর্পোরাল": 2, "ল্যান্স কর্পোরাল": 3, "সৈনিক": 4 };
+    const RANKS = ["সার্জেন্ট","কর্পোরাল","ল্যান্স কর্পোরাল","সৈনিক"];
+    const LEAVE_TYPES = ["পিলিভ", "সিলিভ", "উইকেন্ড লিভ", "মেডিকেল লিভ"];
+    const SICK_TYPES = ["হাসপাতাল ভর্তি", "লাইন সিক", "পিপিজিএফ", "এক্সকিউজ"];
+
+    let currentUser = null;
+    let currentProfile = null;
+    let usersData = [];
+    let leavesData = [];
+    let vehicleTypes = [];
+    let vehiclesData = [];
+    let faultsData = [];
+    let authMode = "login";
+    let lastKnownDate = getLocalDateStr();
+
+    const $ = (id) => document.getElementById(id);
+    const showToast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2600);
+    };
+    const toBnDigit = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function addDaysStr(dateStr, days) {
+      const d = new Date(dateStr + "T00:00:00");
+      d.setDate(d.getDate() + days);
+      return getLocalDateStr(d);
+    }
+    function formatAddress(u) {
+      if (u.village || u.postOffice || u.upazila || u.district) {
+        const parts = [];
+        if (u.village) parts.push(`গ্রাম/মহল্লা: ${u.village}`);
+        if (u.postOffice) parts.push(`ডাকঘর: ${u.postOffice}`);
+        if (u.upazila) parts.push(`উপজেলা/থানা: ${u.upazila}`);
+        if (u.district) parts.push(`জেলা: ${u.district}`);
+        return parts.join(", ");
+      }
+      return u.address || "-";
+    }
+    function calcDaysInclusive(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const s = new Date(startStr + "T00:00:00");
+      const e = new Date(endStr + "T00:00:00");
+      const diff = Math.floor((e - s) / 86400000) + 1;
+      return diff > 0 ? diff : 0;
+    }
+
+    function getUserLeaves(uid) {
+      return leavesData.filter(l => l.uid === uid).sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+    }
+    function filterLeavesByRange(list, fromStr, toStr) {
+      return list.filter(l => {
+        if (fromStr && l.endDate < fromStr) return false;
+        if (toStr && l.startDate > toStr) return false;
+        return true;
+      });
+    }
+    function getActiveLeaveForUser(uid) {
+      const todayStr = getLocalDateStr();
+      return getUserLeaves(uid).find(l => todayStr >= l.startDate && todayStr <= l.endDate) || null;
+    }
+    function isUserMoved(u) { return !!u.moveStatus; } // "মুভ" or "এটাচট"
+    function isUserOnLeave(u) { return !!getActiveLeaveForUser(u.id); }
+    function isUserOnCourse(u) { return !!u.inCourse; }
+    function isUserSick(u) { return !!(u.isSick && u.sickType); }
+    function isUserHospitalized(u) { return !!(u.isSick && u.sickType === "হাসপাতাল ভর্তি"); }
+    // Moved/Attached users are excluded from active manpower & present manpower
+    function isUserPresent(u) { return !isUserMoved(u) && !isUserOnLeave(u) && !isUserOnCourse(u) && !isUserHospitalized(u); }
+
+    function canDemoteAdmin(actor, target) {
+      if (!actor?.isAdmin || !target?.isAdmin) return false;
+      if (actor.id === target.id) return true;
+      if (target.promotedByUid && target.promotedByUid !== actor.id) return false;
+      return true;
+    }
+
+    // Bell Notification Panel (Strictly view notifications only)
+    function renderNotificationPanel() {
+      const todayStr = getLocalDateStr();
+      const yesterdayStr = addDaysStr(todayStr, -1);
+      const alerts = [];
+
+      leavesData.forEach(l => {
+        const u = usersData.find(x => x.id === l.uid);
+        if (!u) return;
+        const name = `${u.rank || ""} ${u.name || "নাম নেই"}`.trim();
+        if (l.startDate === todayStr) {
+          alerts.push({ type: "leave", badge: "ছুটি শুরু", text: `<strong>${name}</strong>-এর ${l.leaveType} আজ শুরু হয়েছে (${l.startDate} থেকে ${l.endDate})।` });
+        }
+        const rejoinDate = l.endDate ? addDaysStr(l.endDate, 1) : "";
+        if ((rejoinDate === todayStr || l.endDate === yesterdayStr) && !getActiveLeaveForUser(u.id)) {
+          alerts.push({ type: "join", badge: "জয়েন", text: `<strong>${name}</strong> ছুটি (${l.leaveType}) শেষে জয়েন করেছেন।` });
+        }
+      });
+
+      faultsData.filter(f => !f.repaired).forEach(f => {
+        alerts.push({ type: "fault", badge: "ত্রুটি", text: `<strong>${f.vehicleLabel || "গাড়ি"}:</strong> ${f.description}` });
+      });
+
+      $("notifCount").textContent = toBnDigit(alerts.length);
+      $("notifPanelBody").innerHTML = alerts.map(a => `
+        <div class="notif-item ${a.type}">
+          <div>${a.text}</div>
+          <span class="pill ${a.type === 'join' ? 'pill-ok' : (a.type === 'leave' ? 'pill-warn' : 'pill-bad')}">${a.badge}</span>
+        </div>
+      `).join("") || `<p class="sub-muted" style="text-align:center; padding:10px 0;">কোনো নতুন নোটিফিকেশন নেই</p>`;
+    }
+
+    $("notifBtn").onclick = (e) => {
+      e.stopPropagation();
+      renderNotificationPanel();
+      $("notifPanel").classList.toggle("hidden");
+    };
+    $("closeNotifPanel").onclick = () => $("notifPanel").classList.add("hidden");
+    document.addEventListener("click", (e) => {
+      const panel = $("notifPanel");
+      if (!panel.classList.contains("hidden") && !panel.contains(e.target) && e.target !== $("notifBtn")) {
+        panel.classList.add("hidden");
+      }
+    });
+
+    setTimeout(() => {
+      $("welcomeScreen").classList.add("fade-out");
+      setTimeout(() => $("welcomeScreen").remove(), 550);
+    }, 1700);
+
+    // Light / Dark Theme Toggle (persisted in localStorage, defaults to eye-friendly light)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mt22_theme", theme);
+      if ($("themeToggleBtn")) $("themeToggleBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    const savedTheme = localStorage.getItem("mt22_theme"); applyTheme(savedTheme === "dark" ? "dark" : "light");
+    if ($("themeToggleBtn")) {
+      $("themeToggleBtn").onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(cur);
+      };
+    }
+
+    const bnDays = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+    const bnMonths = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    setInterval(() => {
+      const now = new Date();
+      const dateStr = `${bnDays[now.getDay()]}, ${toBnDigit(now.getDate())} ${bnMonths[now.getMonth()]} ${toBnDigit(now.getFullYear())}`;
+      const timeStr = now.toLocaleTimeString("en-US", { hour12: true });
+      if ($("liveClock")) $("liveClock").textContent = `${dateStr} | ${timeStr}`;
+      const curDate = getLocalDateStr(now);
+      if (curDate !== lastKnownDate) {
+        lastKnownDate = curDate;
+        renderDashboard(); renderMembers(); renderLeavePage(); renderNotificationPanel();
+      }
+    }, 1000);
+
+    $("tabLogin").onclick = () => { authMode = "login"; $("authSubmitBtn").textContent = "লগইন করুন"; $("tabLogin").className = "btn btn-primary btn-sm"; $("tabRegister").className = "btn btn-ghost btn-sm"; };
+    $("tabRegister").onclick = () => { authMode = "register"; $("authSubmitBtn").textContent = "রেজিস্টার করুন"; $("tabRegister").className = "btn btn-primary btn-sm"; $("tabLogin").className = "btn btn-ghost btn-sm"; };
+    $("adminQuickBtn").onclick = () => { authMode = "login"; $("authSubmitBtn").textContent = "অ্যাডমিন / সদস্য লগইন"; $("authEmail").focus(); showToast("অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন"); };
+
+    $("togglePassBtn").onclick = () => {
+      const inp = $("authPassword");
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      $("togglePassBtn").textContent = isHidden ? "🙈" : "👁️";
+    };
+
+    $("forgotPasswordBtn").onclick = async () => {
+      const email = $("authEmail").value.trim();
+      $("authMsg").textContent = "";
+      if (!email) {
+        $("authMsg").style.color = "var(--danger)";
+        $("authMsg").textContent = "পাসওয়ার্ড রিসেট লিংক পেতে আগে ইমেইল লিখুন।";
+        $("authEmail").focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        $("authMsg").style.color = "var(--sage)";
+        $("authMsg").textContent = `${email} ঠিকানায় পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে। ইনবক্স ও স্প্যাম ফোল্ডার চেক করুন।`;
+        showToast("পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে");
+      } catch (err) {
+        $("authMsg").style.color = "var(--danger)";
+        $("authMsg").textContent = err.message;
+      }
+    };
+
+    $("authForm").onsubmit = async (e) => {
+      e.preventDefault(); $("authMsg").textContent = "";
+      try {
+        if (authMode === "register") await createUserWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPassword").value);
+        else await signInWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPassword").value);
+      } catch (err) { $("authMsg").textContent = err.message; }
+    };
+
+    $("addLicenseBtn").onclick = () => {
+      const wrap = document.createElement("div"); wrap.className = "field";
+      wrap.innerHTML = `<input type="text" class="license-input" required placeholder="অতিরিক্ত লাইসেন্স বা নাই" />`;
+      $("licenseInputs").appendChild(wrap);
+    };
+
+    $("onboardingForm").onsubmit = async (e) => {
+      e.preventDefault(); if (!currentUser) return;
+      const licenses = [...document.querySelectorAll(".license-input")].map(i => i.value.trim()).filter(Boolean);
+      const district = $("obDistrict").value.trim(), upazila = $("obUpazila").value.trim(),
+            postOffice = $("obPostOffice").value.trim(), village = $("obVillage").value.trim();
+      const payload = {
+        uid: currentUser.uid, email: currentUser.email,
+        armyNo: $("obArmyNo").value.trim(), rank: $("obRank").value, name: $("obName").value.trim(),
+        company: $("obCompany").value.trim(), phone: $("obPhone").value.trim(),
+        district, upazila, postOffice, village,
+        address: `গ্রাম/মহল্লা: ${village}, ডাকঘর: ${postOffice}, উপজেলা/থানা: ${upazila}, জেলা: ${district}`,
+        licenses, profileComplete: true, updatedAt: Date.now()
+      };
+      const existing = await getDoc(doc(db, "users", currentUser.uid));
+      if (!existing.exists()) { payload.approved = false; payload.isAdmin = false; }
+      await setDoc(doc(db, "users", currentUser.uid), payload, { merge: true });
+      showToast("তথ্য সংরক্ষিত হয়েছে");
+      evaluateUserState();
+    };
+
+    $("manualAddMemberForm").onsubmit = async (e) => {
+      e.preventDefault(); if (!currentProfile?.isAdmin) return;
+      const armyNo = $("manArmyNo").value.trim(), rank = $("manRank").value, name = $("manName").value.trim(),
+            company = $("manCompany").value.trim(), phone = $("manPhone").value.trim(),
+            licenses = $("manLicenses").value.split(",").map(s => s.trim()).filter(Boolean),
+            district = $("manDistrict").value.trim(), upazila = $("manUpazila").value.trim(),
+            postOffice = $("manPostOffice").value.trim(), village = $("manVillage").value.trim();
+      const parts = [];
+      if (village) parts.push(`গ্রাম/মহল্লা: ${village}`);
+      if (postOffice) parts.push(`ডাকঘর: ${postOffice}`);
+      if (upazila) parts.push(`উপজেলা/থানা: ${upazila}`);
+      if (district) parts.push(`জেলা: ${district}`);
+      if (!armyNo && !name && !rank && !phone) { showToast("অন্তত নাম, সেনা নম্বর, পদবী বা মোবাইল দিন"); return; }
+      await addDoc(collection(db, "users"), {
+        armyNo, rank, name, company, phone, district, upazila, postOffice, village,
+        address: parts.join(", "), licenses, isManual: true, profileComplete: true,
+        approved: true, isAdmin: false, createdAt: Date.now(), updatedAt: Date.now()
+      });
+      $("manualAddMemberForm").reset();
+      showToast("নতুন সদস্য যুক্ত হয়েছে");
+    };
+
+    async function evaluateUserState() {
+      if (!currentUser) return;
+      const snap = await getDoc(doc(db, "users", currentUser.uid));
+      currentProfile = snap.exists() ? snap.data() : null;
+      $("authSection").classList.add("hidden"); $("onboardingSection").classList.add("hidden");
+      $("pendingSection").classList.add("hidden"); $("appShell").classList.add("hidden");
+      if (!currentProfile || !currentProfile.profileComplete) { $("onboardingSection").classList.remove("hidden"); return; }
+      if (!currentProfile.approved && !currentProfile.isAdmin) { $("pendingSection").classList.remove("hidden"); return; }
+      $("appShell").classList.remove("hidden");
+      $("adminNavBtn").classList.toggle("hidden", !currentProfile.isAdmin);
+      $("adminVehicleControls").classList.toggle("hidden", !currentProfile.isAdmin);
+      renderMyProfileForm();
+      startRealtimeListeners();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (!user) {
+        $("appShell").classList.add("hidden"); $("onboardingSection").classList.add("hidden");
+        $("pendingSection").classList.add("hidden"); $("authSection").classList.remove("hidden");
+        return;
+      }
+      evaluateUserState();
+    });
+
+    const toggleDrawer = (open) => { $("drawer").classList.toggle("open", open); $("drawerBackdrop").classList.toggle("open", open); };
+    $("menuBtn").onclick = () => toggleDrawer(true);
+    $("drawerBackdrop").onclick = () => toggleDrawer(false);
+    document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+        $("view-" + btn.dataset.view).classList.remove("hidden");
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        btn.classList.add("active");
+        $("notifPanel").classList.add("hidden");
+        toggleDrawer(false);
+      };
+    });
+    $("logoutBtn").onclick = () => signOut(auth);
+    $("pendingLogoutBtn").onclick = () => signOut(auth);
+
+    function sortMembers(list) {
+      return [...list].sort((a, b) => {
+        const rA = RANK_ORDER[a.rank] ?? 99, rB = RANK_ORDER[b.rank] ?? 99;
+        if (rA !== rB) return rA - rB;
+        return String(a.armyNo || "").localeCompare(String(b.armyNo || ""), undefined, { numeric: true });
+      });
+    }
+
+    let listenersStarted = false;
+    function startRealtimeListeners() {
+      if (listenersStarted) return;
+      listenersStarted = true;
+      onSnapshot(collection(db, "users"), (snap) => {
+        usersData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const me = usersData.find(u => u.id === currentUser?.uid);
+        if (me) currentProfile = me;
+        $("adminNavBtn").classList.toggle("hidden", !currentProfile?.isAdmin);
+        renderDashboard(); renderMembers(); renderLeavePage(); renderSickPage(); renderCoursePage();
+        renderMovePage(); renderMyProfileForm(); renderAdminUsers(); renderNotificationPanel();
+        const modalCard = $("memberProfileModalCard");
+        if (!modalCard.classList.contains("hidden") && modalCard.dataset.activeUid) openMember(modalCard.dataset.activeUid, false);
+      });
+      onSnapshot(collection(db, "leaves"), (snap) => {
+        leavesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderDashboard(); renderMembers(); renderLeavePage(); renderMyProfileForm(); renderNotificationPanel();
+      });
+      onSnapshot(collection(db, "vehicleTypes"), (snap) => {
+        vehicleTypes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderVehicleTypeOptions(); renderDashboard(); renderVehicles();
+      });
+      onSnapshot(collection(db, "vehicles"), (snap) => {
+        vehiclesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFaultVehicleOptions(); renderDashboard(); renderVehicles();
+      });
+      onSnapshot(collection(db, "faults"), (snap) => {
+        faultsData = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+        renderFaults(); renderNotificationPanel();
+      });
+    }
+
+    function getApprovedMembers() { return sortMembers(usersData.filter(u => (u.profileComplete || u.isManual) && (u.approved || u.isAdmin))); }
+
+    function toggleInlineDrill(containerId, btn, groupEl, key, title, htmlBody) {
+      const box = $(containerId);
+      if (!box.classList.contains("hidden") && box.dataset.activeKey === key) {
+        box.classList.add("hidden");
+        box.dataset.activeKey = "";
+        btn.classList.remove("active");
+        return;
+      }
+      groupEl.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      box.dataset.activeKey = key;
+      box.innerHTML = `<div class="inline-drill-head"><strong style="font-size:12.5px;">${title}</strong></div><div>${htmlBody}</div>`;
+      box.classList.remove("hidden");
+      box.querySelectorAll(".member-jump[data-member-id]").forEach(row => {
+        row.onclick = () => {
+          document.querySelector('.nav-item[data-view="members"]').click();
+          openMember(row.dataset.memberId, true);
+        };
+      });
+    }
+
+    function memberRowsHtml(list) {
+      return list.map((u, i) => `
+        <div class="list-row member-jump" data-member-id="${u.id}">
+          <div>${toBnDigit(i+1)}। <span class="mono">${u.armyNo || "-"}</span> — <strong>${u.rank || ""} ${u.name || "নাম নেই"}</strong> (${u.company || "-"})</div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">${memberStatusBadges(u)}</div>
+        </div>
+      `).join("") || `<p class="sub-muted">তথ্য নেই</p>`;
+    }
+
+    function renderDashboard() {
+      const approved = getApprovedMembers();
+      const movedList = approved.filter(isUserMoved);
+      // Active manpower excludes Moved/Attached members
+      const activeTotal = approved.filter(u => !isUserMoved(u));
+      const present = activeTotal.filter(isUserPresent);
+      const onLeave = activeTotal.filter(isUserOnLeave);
+      const sick = activeTotal.filter(isUserSick);
+      const onCourse = activeTotal.filter(isUserOnCourse);
+
+      $("totalManpowerBadge").textContent = toBnDigit(activeTotal.length);
+      $("rankStats").innerHTML = RANKS.map(r => `<button class="chip" data-rank="${r}">${r}: <strong class="num">${toBnDigit(activeTotal.filter(u => u.rank === r).length)}</strong></button>`).join("");
+      $("rankStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = activeTotal.filter(u => u.rank === btn.dataset.rank);
+        toggleInlineDrill("drill-total", btn, $("rankStats"), "rank:" + btn.dataset.rank, `মোট ${btn.dataset.rank} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      $("presentManpowerBadge").textContent = toBnDigit(present.length);
+      $("presentRankStats").innerHTML = RANKS.map(r => `<button class="chip" data-rank="${r}">${r}: <strong class="num">${toBnDigit(present.filter(u => u.rank === r).length)}</strong></button>`).join("");
+      $("presentRankStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = present.filter(u => u.rank === btn.dataset.rank);
+        toggleInlineDrill("drill-present", btn, $("presentRankStats"), "present:" + btn.dataset.rank, `হাজির ${btn.dataset.rank} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      $("leaveTotalBadge").textContent = toBnDigit(onLeave.length);
+      $("leaveStats").innerHTML = LEAVE_TYPES.map(t => `<button class="chip" data-leave-type="${t}">${t}: <strong class="num">${toBnDigit(onLeave.filter(u => getActiveLeaveForUser(u.id)?.leaveType === t).length)}</strong></button>`).join("");
+      $("leaveStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = onLeave.filter(u => getActiveLeaveForUser(u.id)?.leaveType === btn.dataset.leaveType);
+        toggleInlineDrill("drill-leave", btn, $("leaveStats"), "leave:" + btn.dataset.leaveType, `${btn.dataset.leaveType} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      $("sickTotalBadge").textContent = toBnDigit(sick.length);
+      $("sickStats").innerHTML = SICK_TYPES.map(t => `<button class="chip" data-sick-type="${t}">${t}: <strong class="num">${toBnDigit(sick.filter(u => u.sickType === t).length)}</strong></button>`).join("");
+      $("sickStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = sick.filter(u => u.sickType === btn.dataset.sickType);
+        toggleInlineDrill("drill-sick", btn, $("sickStats"), "sick:" + btn.dataset.sickType, `${btn.dataset.sickType} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      $("courseTotalBadge").textContent = toBnDigit(onCourse.length);
+      const courseGroups = {};
+      onCourse.forEach(u => { const t = u.courseName || "কোর্স/ক্যাডার"; courseGroups[t] = (courseGroups[t] || 0) + 1; });
+      $("courseStats").innerHTML = Object.entries(courseGroups).map(([t, c]) => `<button class="chip" data-course-name="${t}">${t}: <strong class="num">${toBnDigit(c)}</strong></button>`).join("") || `<span class="sub-muted">কেউ কোর্স/ক্যাডারে নেই</span>`;
+      $("courseStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = onCourse.filter(u => (u.courseName || "কোর্স/ক্যাডার") === btn.dataset.courseName);
+        toggleInlineDrill("drill-course", btn, $("courseStats"), "course:" + btn.dataset.courseName, `${btn.dataset.courseName} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      // Move / Attached Card
+      $("moveTotalBadge").textContent = toBnDigit(movedList.length);
+      const mvCount = movedList.filter(u => u.moveStatus === "মুভ").length;
+      const atCount = movedList.filter(u => u.moveStatus === "এটাচট").length;
+      $("moveStats").innerHTML = `
+        <button class="chip" data-move-type="মুভ">মুভ: <strong class="num">${toBnDigit(mvCount)}</strong></button>
+        <button class="chip" data-move-type="এটাচট">এটাচট: <strong class="num">${toBnDigit(atCount)}</strong></button>
+      `;
+      $("moveStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = movedList.filter(u => u.moveStatus === btn.dataset.moveType);
+        toggleInlineDrill("drill-move", btn, $("moveStats"), "move:" + btn.dataset.moveType, `${btn.dataset.moveType} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
+      });
+
+      $("totalVehiclesBadge").textContent = toBnDigit(vehiclesData.length);
+      const statuses = ["সচল","মেরামতযোগ্য","ওয়ার্কশপ ভর্তি"];
+      $("vehicleStats").innerHTML = vehicleTypes.map(t => {
+        const vList = vehiclesData.filter(v => v.typeName === t.name);
+        const counts = statuses.map(s => `${s[0]}:${vList.filter(v => v.status === s).length}`).join(" ");
+        return `<button class="chip" data-type="${t.name}">${t.name} (${toBnDigit(vList.length)}) <span style="color:var(--muted);font-size:11px;">${counts}</span></button>`;
+      }).join("") || `<span class="sub-muted">প্রকার যোগ করা হয়নি</span>`;
+      $("vehicleStats").querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+        const list = vehiclesData.filter(v => v.typeName === btn.dataset.type);
+        const html = list.map((v, i) => `<div class="list-row"><div>${toBnDigit(i+1)}। <strong>${v.name}</strong> (${v.number})</div><span class="pill pill-teal">${v.status}</span></div>`).join("") || `<p class="sub-muted">গাড়ি নেই</p>`;
+        toggleInlineDrill("drill-vehicle", btn, $("vehicleStats"), "veh:" + btn.dataset.type, `${btn.dataset.type} (${toBnDigit(list.length)} টি)`, html);
+      });
+    }
+
+    function memberStatusBadges(u) {
+      const badges = [];
+      if (isUserMoved(u)) {
+        badges.push(`<span class="pill pill-move">${u.moveStatus}</span>`);
+        return badges.join(" ");
+      }
+      const activeLeave = getActiveLeaveForUser(u.id);
+      if (isUserOnCourse(u)) badges.push(`<span class="pill pill-purple">কোর্স</span>`);
+      if (activeLeave) badges.push(`<span class="pill pill-warn">${activeLeave.leaveType}</span>`);
+      if (isUserSick(u)) badges.push(`<span class="pill pill-bad">${u.sickType}</span>`);
+      if (isUserPresent(u)) badges.push(`<span class="pill pill-ok">হাজির</span>`);
+      return badges.join(" ");
+    }
+
+    function renderMembers() {
+      const list = getApprovedMembers();
+      $("membersList").innerHTML = list.map((u, i) => `
+        <div class="list-row" style="cursor:pointer;" data-member-id="${u.id}">
+          <div>${toBnDigit(i+1)}। <span class="mono">${u.armyNo || "-"}</span> — ${u.rank || ""} ${u.name || "নাম নেই"} (${u.company || "-"})</div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">${memberStatusBadges(u)}</div>
+        </div>
+      `).join("") || `<p class="sub-muted">কোনো সদস্য নেই</p>`;
+      $("membersList").querySelectorAll(".list-row").forEach(row => row.onclick = () => openMember(row.dataset.memberId, true));
+    }
+
+    function renderLeaveHistoryRows(list, isAdmin) {
+      const todayStr = getLocalDateStr();
+      return list.map(l => {
+        const isActive = todayStr >= l.startDate && todayStr <= l.endDate;
+        return `
+          <div class="list-row">
+            <div><strong>${l.leaveType}</strong> <span class="pill ${isActive ? 'pill-warn' : 'pill-blue'}">${isActive ? 'চলমান' : 'রেকর্ড'}</span>
+              <div class="sub-muted">${l.startDate} থেকে ${l.endDate} — ${toBnDigit(l.days || calcDaysInclusive(l.startDate, l.endDate))} দিন</div>
+            </div>
+            ${isAdmin ? `<div style="display:flex; gap:4px;"><button type="button" class="btn btn-ghost btn-sm btn-edit-one-leave" data-leave-id="${l.id}">এডিট</button><button type="button" class="btn btn-danger btn-sm btn-del-one-leave" data-leave-id="${l.id}">ডিলিট</button></div>` : ""}
+          </div>
+        `;
+      }).join("") || `<p class="sub-muted">এই সময়ে কোনো ছুটির রেকর্ড নেই</p>`;
+    }
+
+    function openMember(id, shouldScroll = true) {
+      const u = usersData.find(x => x.id === id);
+      if (!u) return;
+      const isAdmin = !!currentProfile?.isAdmin;
+      const userLeaves = getUserLeaves(u.id);
+      $("memberProfileModalCard").dataset.activeUid = u.id;
+      $("modalMemberTitle").textContent = `${u.rank || ""} ${u.name || "সদস্য"}`;
+      $("modalMemberBody").innerHTML = `
+        <div style="display:grid; gap:3px; font-size:12.5px;">
+          <p><strong>সেনা নম্বর:</strong> <span class="mono">${u.armyNo || "-"}</span> | <strong>কোম্পানি:</strong> ${u.company || "-"}</p>
+          <p><strong>মোবাইল:</strong> <span class="mono">${u.phone || "-"}</span></p>
+          <p><strong>ঠিকানা:</strong> ${formatAddress(u)}</p>
+          <p><strong>লাইসেন্স:</strong> ${(u.licenses || []).join(", ") || "নাই"}</p>
+          <p style="margin-top:4px;"><strong>অবস্থা:</strong> ${memberStatusBadges(u)}</p>
+        </div>
+
+        ${isAdmin ? `
+          <div class="admin-box">
+            <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">মুভ / এটাচট স্ট্যাটাস</h4>
+            <p class="sub-muted" style="margin-bottom:6px;">চালু করলে মোট জনবল ও হাজির জনবল থেকে বাদ গিয়ে মুভ/এটাচট-এ দেখাবে।</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm ${u.moveStatus === 'মুভ' ? 'btn-primary' : 'btn-ghost'}" id="setMoveBtn">মুভ</button>
+              <button type="button" class="btn btn-sm ${u.moveStatus === 'এটাচট' ? 'btn-primary' : 'btn-ghost'}" id="setAttachBtn">এটাচট</button>
+              <button type="button" class="btn btn-ok btn-sm" id="clearMoveBtn">বাতিল (বহাল রাখুন)</button>
+            </div>
+          </div>
+
+          <div class="admin-box">
+            <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">অসুস্থ স্ট্যাটাস মার্ক করুন</h4>
+            <div class="sick-btn-group">
+              ${SICK_TYPES.map(t => `<button type="button" class="sick-tag-btn ${u.isSick && u.sickType === t ? 'active' : ''}" data-sick-tag="${t}">${t}</button>`).join("")}
+              <button type="button" class="btn btn-ok btn-sm" id="clearSickBtn">সুস্থ করুন</button>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="admin-box">
+          <h4 style="font-size:13px; font-weight:600;">ছুটির হিস্ট্রি (${toBnDigit(userLeaves.length)} টি)</h4>
+          <div class="date-filter-row">
+            <div class="field"><label>হইতে</label><input type="date" id="memLeaveFrom" /></div>
+            <div class="field"><label>পর্যন্ত</label><input type="date" id="memLeaveTo" /></div>
+            <button type="button" class="btn btn-primary btn-sm" id="memLeaveFilterBtn">দেখুন</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="memLeaveResetBtn">সব</button>
+          </div>
+          <div id="memberLeavesHistory">${renderLeaveHistoryRows(userLeaves, isAdmin)}</div>
+        </div>
+
+        ${isAdmin ? `
+          <div class="admin-box">
+            <h4 id="leaveFormHeading" style="font-size:13px; font-weight:600; margin-bottom:8px;">নতুন ছুটি যুক্ত করুন</h4>
+            <form id="adminLeaveEntryForm">
+              <input type="hidden" id="editingLeaveId" value="" />
+              <div class="field"><label>ছুটির প্রকার</label><select id="admLeaveType" required>${LEAVE_TYPES.map(t => `<option value="${t}">${t}</option>`).join("")}</select></div>
+              <div class="addr-grid">
+                <div class="field"><label>শুরু</label><input type="date" id="admLeaveStart" required /></div>
+                <div class="field"><label>শেষ</label><input type="date" id="admLeaveEnd" required /></div>
+              </div>
+              <div class="field"><label>মোট দিন</label><input type="text" id="admLeaveDays" readonly value="0" /></div>
+              <div style="display:flex; gap:6px;"><button type="submit" id="saveLeaveBtn" class="btn btn-primary btn-sm">ছুটি যোগ করুন</button><button type="button" id="cancelEditLeaveBtn" class="btn btn-ghost btn-sm hidden">বাতিল</button></div>
+            </form>
+          </div>
+          <div class="admin-box">
+            <h4 style="font-size:13px; font-weight:600; margin-bottom:6px;">কোর্স/ক্যাডার আপডেট</h4>
+            <form id="adminCourseForm">
+              <div class="field"><label>কোর্স/ক্যাডারের নাম</label><input type="text" id="admCourseName" value="${u.courseName || ""}" /></div>
+              <label class="toggle-row"><input type="checkbox" id="admInCourse" ${u.inCourse ? "checked" : ""} /><span>কোর্স/ক্যাডারে আছে</span></label>
+              <button type="submit" class="btn btn-primary btn-sm">সংরক্ষণ</button>
+            </form>
+          </div>
+        ` : ""}
+      `;
+      $("memberProfileModalCard").classList.remove("hidden");
+      if (shouldScroll) $("memberProfileModalCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      const bindLeaveRowActions = () => {
+        if (!isAdmin) return;
+        $("memberLeavesHistory").querySelectorAll(".btn-edit-one-leave").forEach(btn => btn.onclick = () => {
+          const l = leavesData.find(x => x.id === btn.dataset.leaveId); if (!l) return;
+          $("editingLeaveId").value = l.id; $("admLeaveType").value = l.leaveType; $("admLeaveStart").value = l.startDate;
+          $("admLeaveEnd").value = l.endDate; $("admLeaveDays").value = l.days || calcDaysInclusive(l.startDate, l.endDate);
+          $("leaveFormHeading").textContent = "ছুটির হিস্ট্রি এডিট করুন"; $("saveLeaveBtn").textContent = "আপডেট করুন";
+          $("cancelEditLeaveBtn").classList.remove("hidden");
+        });
+        $("memberLeavesHistory").querySelectorAll(".btn-del-one-leave").forEach(btn => btn.onclick = async () => {
+          if (!confirm("এই ছুটির হিস্ট্রি ডিলিট করবেন?")) return;
+          await deleteDoc(doc(db, "leaves", btn.dataset.leaveId)); showToast("ছুটির হিস্ট্রি ডিলিট হয়েছে");
+        });
+      };
+      bindLeaveRowActions();
+
+      $("memLeaveFilterBtn").onclick = () => {
+        const filtered = filterLeavesByRange(userLeaves, $("memLeaveFrom").value, $("memLeaveTo").value);
+        $("memberLeavesHistory").innerHTML = renderLeaveHistoryRows(filtered, isAdmin);
+        bindLeaveRowActions();
+      };
+      $("memLeaveResetBtn").onclick = () => {
+        $("memLeaveFrom").value = ""; $("memLeaveTo").value = "";
+        $("memberLeavesHistory").innerHTML = renderLeaveHistoryRows(userLeaves, isAdmin);
+        bindLeaveRowActions();
+      };
+
+      if (isAdmin) {
+        $("setMoveBtn").onclick = async () => { await updateDoc(doc(db, "users", u.id), { moveStatus: "মুভ", updatedAt: Date.now() }); showToast("মুভ হিসেবে চিহ্নিত হয়েছে"); };
+        $("setAttachBtn").onclick = async () => { await updateDoc(doc(db, "users", u.id), { moveStatus: "এটাচট", updatedAt: Date.now() }); showToast("এটাচট হিসেবে চিহ্নিত হয়েছে"); };
+        $("clearMoveBtn").onclick = async () => { await updateDoc(doc(db, "users", u.id), { moveStatus: "", updatedAt: Date.now() }); showToast("সদস্য পুনরায় মূল জনবলে যুক্ত হয়েছে"); };
+
+        $("modalMemberBody").querySelectorAll(".sick-tag-btn").forEach(btn => btn.onclick = async () => {
+          await updateDoc(doc(db, "users", u.id), { isSick: true, sickType: btn.dataset.sickTag, updatedAt: Date.now() });
+          showToast(`অসুস্থ স্ট্যাটাস "${btn.dataset.sickTag}" সেট হয়েছে`);
+        });
+        $("clearSickBtn").onclick = async () => {
+          await updateDoc(doc(db, "users", u.id), { isSick: false, sickType: "", updatedAt: Date.now() });
+          showToast("সুস্থ হিসেবে আপডেট হয়েছে");
+        };
+        const recalc = () => $("admLeaveDays").value = calcDaysInclusive($("admLeaveStart").value, $("admLeaveEnd").value);
+        $("admLeaveStart").onchange = recalc; $("admLeaveEnd").onchange = recalc;
+        $("cancelEditLeaveBtn").onclick = () => {
+          $("editingLeaveId").value = ""; $("adminLeaveEntryForm").reset(); $("admLeaveDays").value = "0";
+          $("leaveFormHeading").textContent = "নতুন ছুটি যুক্ত করুন"; $("saveLeaveBtn").textContent = "ছুটি যোগ করুন";
+          $("cancelEditLeaveBtn").classList.add("hidden");
+        };
+        $("adminLeaveEntryForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const startDate = $("admLeaveStart").value, endDate = $("admLeaveEnd").value, days = calcDaysInclusive(startDate, endDate);
+          if (days <= 0) { showToast("শেষ তারিখ শুরুর তারিখের সমান বা পরে হতে হবে"); return; }
+          const payload = { uid: u.id, leaveType: $("admLeaveType").value, startDate, endDate, days, updatedAt: Date.now() };
+          const editId = $("editingLeaveId").value;
+          if (editId) { await updateDoc(doc(db, "leaves", editId), payload); showToast("ছুটির হিস্ট্রি আপডেট হয়েছে"); }
+          else { payload.createdAt = Date.now(); await addDoc(collection(db, "leaves"), payload); showToast("নতুন ছুটি যুক্ত হয়েছে"); }
+        };
+        $("adminCourseForm").onsubmit = async (e) => {
+          e.preventDefault();
+          await updateDoc(doc(db, "users", u.id), { courseName: $("admCourseName").value.trim(), inCourse: $("admInCourse").checked, updatedAt: Date.now() });
+          showToast("কোর্স/ক্যাডার তথ্য সংরক্ষিত হয়েছে");
+        };
+      }
+    }
+    $("closeMemberModal").onclick = () => { $("memberProfileModalCard").classList.add("hidden"); $("memberProfileModalCard").dataset.activeUid = ""; };
+
+    function renderLeavePage() {
+      const isAdmin = !!currentProfile?.isAdmin, todayStr = getLocalDateStr();
+      const sorted = [...leavesData].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+      $("leavePageList").innerHTML = sorted.map((l, i) => {
+        const u = usersData.find(x => x.id === l.uid) || {}, isActive = todayStr >= l.startDate && todayStr <= l.endDate;
+        return `<div class="list-row"><div><strong>${toBnDigit(i+1)}। ${u.rank || ""} ${u.name || "অজানা"}</strong> (${u.armyNo || "-"})<div class="sub-muted">${l.leaveType}: ${l.startDate} থেকে ${l.endDate} — ${toBnDigit(l.days || calcDaysInclusive(l.startDate, l.endDate))} দিন</div></div><div style="display:flex; gap:5px; flex-wrap:wrap;"><span class="pill ${isActive ? 'pill-warn' : 'pill-blue'}">${isActive ? 'চলমান' : 'রেকর্ড'}</span>${isAdmin ? `<button type="button" class="btn btn-ghost btn-sm btn-edit-leave-page" data-uid="${l.uid}">এডিট</button><button type="button" class="btn btn-danger btn-sm btn-del-leave-page" data-leave-id="${l.id}">ডিলিট</button>` : ""}</div></div>`;
+      }).join("") || `<p class="sub-muted">কোনো ছুটির রেকর্ড নেই</p>`;
+      $("leavePageList").querySelectorAll(".btn-edit-leave-page").forEach(btn => btn.onclick = () => { document.querySelector('.nav-item[data-view="members"]').click(); openMember(btn.dataset.uid, true); });
+      $("leavePageList").querySelectorAll(".btn-del-leave-page").forEach(btn => btn.onclick = async () => {
+        if (!confirm("এই ছুটির হিস্ট্রি ডিলিট করবেন?")) return;
+        await deleteDoc(doc(db, "leaves", btn.dataset.leaveId)); showToast("ছুটির হিস্ট্রি ডিলিট হয়েছে");
+      });
+    }
+
+    function renderSickPage() {
+      const list = getApprovedMembers().filter(u => !isUserMoved(u) && isUserSick(u));
+      $("sickPageList").innerHTML = list.map((u, i) => `<div class="list-row"><div><strong>${toBnDigit(i+1)}। ${u.rank || ""} ${u.name || ""}</strong> (${u.armyNo || "-"})<div class="sub-muted">মোবাইল: ${u.phone || "-"} | ${formatAddress(u)}</div></div><span class="pill pill-bad">${u.sickType}</span></div>`).join("") || `<p class="sub-muted">বর্তমানে কোনো অসুস্থ সদস্য নেই</p>`;
+    }
+
+    function renderCoursePage() {
+      const list = getApprovedMembers().filter(u => !isUserMoved(u) && isUserOnCourse(u));
+      $("coursePageList").innerHTML = list.map((u, i) => `<div class="list-row"><div><strong>${toBnDigit(i+1)}। ${u.rank || ""} ${u.name || ""}</strong> (${u.armyNo || "-"})<div class="sub-muted">কোর্স/ক্যাডার: ${u.courseName || "উল্লেখ নেই"}</div></div><span class="pill pill-purple">কোর্স</span></div>`).join("") || `<p class="sub-muted">বর্তমানে কেউ কোর্স/ক্যাডারে নেই</p>`;
+    }
+
+    function renderMovePage() {
+      const list = getApprovedMembers().filter(isUserMoved);
+      $("movePageList").innerHTML = list.map((u, i) => `<div class="list-row"><div><strong>${toBnDigit(i+1)}। ${u.rank || ""} ${u.name || ""}</strong> (${u.armyNo || "-"})<div class="sub-muted">কোম্পানি: ${u.company || "-"} | মোবাইল: ${u.phone || "-"}</div></div><span class="pill pill-move">${u.moveStatus}</span></div>`).join("") || `<p class="sub-muted">বর্তমানে কেউ মুভ বা এটাচট-এ নেই</p>`;
+    }
+
+    function renderVehicleTypeOptions() { $("vehTypeSelect").innerHTML = vehicleTypes.map(t => `<option value="${t.name}">${t.name}</option>`).join(""); }
+    function renderFaultVehicleOptions() { $("faultVehicleSelect").innerHTML = vehiclesData.map(v => `<option value="${v.id}">${v.typeName} — ${v.name} (${v.number})</option>`).join(""); }
+
+    $("addTypeForm").onsubmit = async (e) => { e.preventDefault(); const name = $("newVehicleType").value.trim(); if (!name) return; await addDoc(collection(db, "vehicleTypes"), { name }); $("newVehicleType").value = ""; showToast("প্রকার যোগ হয়েছে"); };
+    $("addVehicleForm").onsubmit = async (e) => { e.preventDefault(); await addDoc(collection(db, "vehicles"), { typeName: $("vehTypeSelect").value, number: $("vehNumber").value.trim(), name: $("vehName").value.trim(), status: $("vehStatus").value }); $("vehNumber").value = ""; $("vehName").value = ""; showToast("গাড়ি যোগ হয়েছে"); };
+
+    function renderVehicles() {
+      const isAdmin = !!currentProfile?.isAdmin;
+      $("vehiclesList").innerHTML = vehicleTypes.map(t => {
+        const list = vehiclesData.filter(v => v.typeName === t.name);
+        return `<div style="margin-bottom:12px;"><div class="type-header"><h4 style="font-size:13.5px; font-weight:600;">${t.name} (${toBnDigit(list.length)})</h4>${isAdmin ? `<button type="button" class="btn btn-danger btn-sm btn-del-type" data-type-id="${t.id}" data-type-name="${t.name}">প্রকার ডিলিট</button>` : ""}</div>${list.map((v, i) => `<div class="list-row"><div>${toBnDigit(i+1)}। <strong>${v.name}</strong> — <span class="mono">${v.number}</span></div><div style="display:flex; gap:5px; align-items:center;">${isAdmin ? `<select class="veh-status-select" data-veh-id="${v.id}" style="padding:4px 7px; border-radius:6px; background:var(--surface); color:var(--text); border:1px solid var(--border-strong);"><option value="সচল" ${v.status==="সচল"?"selected":""}>সচল</option><option value="মেরামতযোগ্য" ${v.status==="মেরামতযোগ্য"?"selected":""}>মেরামতযোগ্য</option><option value="ওয়ার্কশপ ভর্তি" ${v.status==="ওয়ার্কশপ ভর্তি"?"selected":""}>ওয়ার্কশপ ভর্তি</option></select><button type="button" class="btn btn-danger btn-sm btn-del-veh" data-veh-id="${v.id}">ডিলিট</button>` : `<span class="pill pill-teal">${v.status}</span>`}</div></div>`).join("") || `<p class="sub-muted">গাড়ি নেই</p>`}</div>`;
+      }).join("") || `<p class="sub-muted">এখনো কোনো প্রকার যোগ করা হয়নি</p>`;
+      $("vehiclesList").querySelectorAll(".veh-status-select").forEach(sel => sel.onchange = async () => { await updateDoc(doc(db, "vehicles", sel.dataset.vehId), { status: sel.value }); showToast("স্ট্যাটাস আপডেট হয়েছে"); });
+      $("vehiclesList").querySelectorAll(".btn-del-veh").forEach(btn => btn.onclick = async () => { if (!confirm("গাড়িটি ডিলিট করবেন?")) return; await deleteDoc(doc(db, "vehicles", btn.dataset.vehId)); showToast("গাড়ি ডিলিট হয়েছে"); });
+      $("vehiclesList").querySelectorAll(".btn-del-type").forEach(btn => btn.onclick = async () => { if (!confirm(`"${btn.dataset.typeName}" ডিলিট করবেন?`)) return; await deleteDoc(doc(db, "vehicleTypes", btn.dataset.typeId)); showToast("প্রকার ডিলিট হয়েছে"); });
+    }
+
+    $("faultForm").onsubmit = async (e) => {
+      e.preventDefault(); const veh = vehiclesData.find(v => v.id === $("faultVehicleSelect").value);
+      await addDoc(collection(db, "faults"), {
+        vehicleId: veh?.id || "", vehicleLabel: veh ? `${veh.typeName} — ${veh.name} (${veh.number})` : "",
+        description: $("faultDesc").value.trim(), driverArmyNo: currentProfile.armyNo, driverRank: currentProfile.rank,
+        driverName: currentProfile.name, driverCompany: currentProfile.company,
+        repaired: false, createdAt: Date.now(), createdText: new Date().toLocaleString("bn-BD")
+      });
+      $("faultDesc").value = ""; showToast("ত্রুটি রিপোর্ট জমা হয়েছে");
+    };
+
+    function renderFaults() {
+      const isAdmin = !!currentProfile?.isAdmin;
+      const cardHtml = (f) => `<div class="list-row"><div><div><strong>${f.vehicleLabel}</strong> <span class="pill ${f.repaired ? 'pill-ok' : 'pill-warn'}">${f.repaired ? 'মেরামত হয়েছে' : 'অমীমাংসিত'}</span></div><div style="margin-top:2px;">${f.description}</div><div class="sub-muted" style="margin-top:2px;">চালক: ${f.driverRank} ${f.driverName} (${f.driverArmyNo}) | ${f.createdText || ""}</div></div><div style="display:flex; gap:5px;">${isAdmin && !f.repaired ? `<button type="button" class="btn btn-primary btn-sm btn-repair" data-fault-id="${f.id}">মেরামত হয়েছে</button>` : ""}${isAdmin ? `<button type="button" class="btn btn-danger btn-sm btn-del-fault" data-fault-id="${f.id}">ডিলিট</button>` : ""}</div></div>`;
+      $("faultsList").innerHTML = faultsData.map(cardHtml).join("") || `<p class="sub-muted">কোনো রেকর্ড নেই</p>`;
+      document.querySelectorAll(".btn-repair").forEach(btn => btn.onclick = async () => { await updateDoc(doc(db, "faults", btn.dataset.faultId), { repaired: true, repairedAt: Date.now(), repairedAtText: new Date().toLocaleString("bn-BD") }); showToast("মেরামত মার্ক করা হয়েছে"); });
+      document.querySelectorAll(".btn-del-fault").forEach(btn => btn.onclick = async () => { if (!confirm("ত্রুটির রেকর্ড ডিলিট করবেন?")) return; await deleteDoc(doc(db, "faults", btn.dataset.faultId)); showToast("ডিলিট হয়েছে"); });
+    }
+
+    function renderMyProfileForm() {
+      if (!currentProfile) return;
+      $("myProfileForm").innerHTML = `
+        <div class="addr-grid">
+          <div class="field"><label>সেনা নম্বর</label><input id="mpArmyNo" value="${currentProfile.armyNo || ""}" required /></div>
+          <div class="field"><label>পদবী</label><select id="mpRank">${RANKS.map(r => `<option ${currentProfile.rank===r?"selected":""}>${r}</option>`).join("")}</select></div>
+          <div class="field"><label>নাম</label><input id="mpName" value="${currentProfile.name || ""}" required /></div>
+          <div class="field"><label>কোম্পানি</label><input id="mpCompany" value="${currentProfile.company || ""}" required /></div>
+        </div>
+        <div class="field"><label>মোবাইল নাম্বার</label><input id="mpPhone" type="tel" value="${currentProfile.phone || ""}" required /></div>
+        <div class="field"><label style="font-weight:600;">সম্পূর্ণ ঠিকানা</label>
+          <div class="addr-grid">
+            <div><label>জেলা</label><input id="mpDistrict" value="${currentProfile.district || ""}" required /></div>
+            <div><label>উপজেলা/থানা</label><input id="mpUpazila" value="${currentProfile.upazila || ""}" required /></div>
+            <div><label>ডাকঘর</label><input id="mpPostOffice" value="${currentProfile.postOffice || ""}" required /></div>
+            <div><label>গ্রাম/মহল্লা</label><input id="mpVillage" value="${currentProfile.village || ""}" required /></div>
+          </div>
+        </div>
+        <div class="field"><label>লাইসেন্স</label><input id="mpLicenses" value="${(currentProfile.licenses || []).join(", ")}" required /></div>
+        <button class="btn btn-primary btn-sm" type="submit">আপডেট করুন</button>
+      `;
+      $("myProfileForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const district = $("mpDistrict").value.trim(), upazila = $("mpUpazila").value.trim(), postOffice = $("mpPostOffice").value.trim(), village = $("mpVillage").value.trim();
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          armyNo: $("mpArmyNo").value.trim(), rank: $("mpRank").value, name: $("mpName").value.trim(), company: $("mpCompany").value.trim(), phone: $("mpPhone").value.trim(),
+          district, upazila, postOffice, village, address: `গ্রাম/মহল্লা: ${village}, ডাকঘর: ${postOffice}, উপজেলা/থানা: ${upazila}, জেলা: ${district}`,
+          licenses: $("mpLicenses").value.split(",").map(s => s.trim()).filter(Boolean), updatedAt: Date.now()
+        });
+        showToast("প্রোফাইল আপডেট হয়েছে");
+      };
+
+      const selfBox = $("myAdminSelfControls");
+      if (currentProfile.isAdmin) {
+        selfBox.classList.remove("hidden");
+        selfBox.innerHTML = `
+          <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">অ্যাডমিন ও প্রোফাইল নিয়ন্ত্রণ</h4>
+          <p class="sub-muted" style="margin-bottom:8px;">আপনি নিজে থেকে অ্যাডমিন পদ থেকে সরে যেতে পারেন অথবা নিজের প্রোফাইল ডিলিট করতে পারেন।</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="selfStepDownBtn">নিজে থেকে অ্যাডমিন থেকে সরে যান</button>
+            <button type="button" class="btn btn-danger btn-sm" id="selfDeleteProfileBtn">নিজের প্রোফাইল ডিলিট করুন</button>
+          </div>
+        `;
+        $("selfStepDownBtn").onclick = async () => {
+          if (!confirm("আপনি কি নিজে থেকে অ্যাডমিন পদ থেকে সরে যেতে চান?")) return;
+          await updateDoc(doc(db, "users", currentUser.uid), { isAdmin: false, promotedByUid: null, updatedAt: Date.now() });
+          showToast("আপনি অ্যাডমিন পদ থেকে সরে গেছেন");
+        };
+        $("selfDeleteProfileBtn").onclick = async () => {
+          if (!confirm("সতর্কতা: আপনার প্রোফাইল স্থায়ীভাবে ডিলিট হয়ে যাবে। নিশ্চিত?")) return;
+          await deleteDoc(doc(db, "users", currentUser.uid));
+          await signOut(auth);
+        };
+      } else {
+        selfBox.classList.add("hidden");
+      }
+
+      const myLeaves = getUserLeaves(currentUser?.uid);
+      $("myLeaveCourseSummary").innerHTML = `
+        <h4 style="font-size:13px; font-weight:600;">আমার ছুটির হিস্ট্রি (${toBnDigit(myLeaves.length)} টি)</h4>
+        <div class="date-filter-row">
+          <div class="field"><label>হইতে</label><input type="date" id="myLeaveFrom" /></div>
+          <div class="field"><label>পর্যন্ত</label><input type="date" id="myLeaveTo" /></div>
+          <button type="button" class="btn btn-primary btn-sm" id="myLeaveFilterBtn">দেখুন</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="myLeaveResetBtn">সব</button>
+        </div>
+        <div id="myLeaveHistoryRows">${renderLeaveHistoryRows(myLeaves, false)}</div>
+      `;
+      $("myLeaveFilterBtn").onclick = () => {
+        const filtered = filterLeavesByRange(myLeaves, $("myLeaveFrom").value, $("myLeaveTo").value);
+        $("myLeaveHistoryRows").innerHTML = renderLeaveHistoryRows(filtered, false);
+      };
+      $("myLeaveResetBtn").onclick = () => {
+        $("myLeaveFrom").value = ""; $("myLeaveTo").value = "";
+        $("myLeaveHistoryRows").innerHTML = renderLeaveHistoryRows(myLeaves, false);
+      };
+    }
+
+    function renderAdminUsers() {
+      if (!currentProfile?.isAdmin) return;
+      $("adminUsersList").innerHTML = sortMembers(usersData).map(u => {
+        const canRemoveAdmin = canDemoteAdmin(currentProfile, u);
+        return `
+          <div class="list-row">
+            <div>
+              <strong>${u.rank || ""} ${u.name || u.email || "নাম নেই"}</strong> — <span class="mono">${u.armyNo || "-"}</span> (${u.company || "-"})
+              ${u.isManual ? '<span class="pill pill-blue" style="margin-left:3px;">ম্যানুয়াল</span>' : ''}
+              ${u.isAdmin ? '<span class="pill pill-ok" style="margin-left:3px;">অ্যাডমিন</span>' : ''}
+              ${u.moveStatus ? `<span class="pill pill-move" style="margin-left:3px;">${u.moveStatus}</span>` : ''}
+              <div class="sub-muted">অনুমোদিত: ${u.approved ? "হ্যাঁ" : "না"} | ${formatAddress(u)}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm btn-edit-member-status" data-uid="${u.id}">স্ট্যাটাস/মুভ</button>
+              <button type="button" class="btn btn-primary btn-sm btn-approve" data-uid="${u.id}" data-val="${!u.approved}">${u.approved ? "বাতিল" : "অনুমোদন"}</button>
+              ${!u.isManual ? (
+                u.isAdmin
+                  ? (canRemoveAdmin
+                      ? `<button type="button" class="btn btn-ghost btn-sm btn-admin" data-uid="${u.id}" data-val="false">${u.id === currentUser.uid ? "নিজে সরে যান" : "অ্যাডমিন সরান"}</button>`
+                      : `<span class="pill pill-ok">অ্যাডমিন</span>`)
+                  : `<button type="button" class="btn btn-ghost btn-sm btn-admin" data-uid="${u.id}" data-val="true">অ্যাডমিন করুন</button>`
+              ) : ""}
+              <button type="button" class="btn btn-danger btn-sm btn-del-user" data-uid="${u.id}">ডিলিট</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      $("adminUsersList").querySelectorAll(".btn-edit-member-status").forEach(btn => btn.onclick = () => { document.querySelector('.nav-item[data-view="members"]').click(); openMember(btn.dataset.uid, true); });
+      $("adminUsersList").querySelectorAll(".btn-approve").forEach(btn => btn.onclick = () => updateDoc(doc(db, "users", btn.dataset.uid), { approved: btn.dataset.val === "true" }));
+      $("adminUsersList").querySelectorAll(".btn-admin").forEach(btn => btn.onclick = async () => {
+        const targetUid = btn.dataset.uid;
+        const makeAdmin = btn.dataset.val === "true";
+        const target = usersData.find(x => x.id === targetUid);
+        if (!makeAdmin && !canDemoteAdmin(currentProfile, target)) {
+          showToast("এই অ্যাডমিন পদটি এখান থেকে সরানো যাবে না");
+          return;
+        }
+        await updateDoc(doc(db, "users", targetUid), {
+          isAdmin: makeAdmin, approved: true,
+          promotedByUid: makeAdmin ? currentUser.uid : null, updatedAt: Date.now()
+        });
+        showToast(makeAdmin ? "অ্যাডমিন করা হয়েছে" : "অ্যাডমিন পদ থেকে সরানো হয়েছে");
+      });
+      $("adminUsersList").querySelectorAll(".btn-del-user").forEach(btn => btn.onclick = async () => {
+        const targetUid = btn.dataset.uid;
+        const target = usersData.find(x => x.id === targetUid);
+        if (target?.isAdmin && targetUid !== currentUser.uid && !canDemoteAdmin(currentProfile, target)) {
+          showToast("এই প্রোফাইলটি এখান থেকে ডিলিট করা যাবে না");
+          return;
+        }
+        if (!confirm("এই সদস্যের প্রোফাইল ডিলিট করবেন?")) return;
+        await deleteDoc(doc(db, "users", targetUid));
+        if (targetUid === currentUser.uid) await signOut(auth);
+        else showToast("প্রোফাইল ডিলিট হয়েছে");
+      });
+    }
+  </script>
+</body>
+</html>
