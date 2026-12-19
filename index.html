@@ -274,6 +274,29 @@
       font-weight: 500; cursor: pointer; padding: 0; text-decoration: underline;
     }
     .forgot-link:hover { color: var(--accent-hover); }
+    .fault-picker-grid { display: grid; grid-template-columns: 180px 1fr; gap: 8px; }
+    @media (max-width: 560px) { .fault-picker-grid { grid-template-columns: 1fr; } }
+    .veh-dd { position: relative; }
+    .veh-dd-btn {
+      width: 100%; padding: 8px 11px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      cursor: pointer; text-align: left; font-size: 14px;
+    }
+    .veh-dd-btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .veh-dd-menu {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50;
+      max-height: 240px; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 8px; box-shadow: 0 10px 24px rgba(31, 41, 55, 0.14);
+      padding: 4px;
+    }
+    .veh-dd-item {
+      padding: 8px 10px; border-radius: 6px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13.5px;
+    }
+    .veh-dd-item:hover, .veh-dd-item.active { background: var(--accent-soft); color: var(--accent); }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);
     }
@@ -675,7 +698,31 @@
         <div class="card">
           <h3 class="section-title">গাড়ির ত্রুটি নোটপ্যাড</h3>
           <form id="faultForm" style="display:grid; gap:8px;">
-            <select id="faultVehicleSelect" required style="padding:8px; border-radius:7px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);"></select>
+            <div class="fault-picker-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label>গাড়ির ধরন</label>
+                <select id="faultTypeFilter">
+                  <option value="">সব ধরন</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>গাড়ির নম্বর দিয়ে খুঁজুন</label>
+                <input type="text" id="faultNumberSearch" placeholder="যেমন: ১২৩৪ বা নাম..." autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>গাড়ি নির্বাচন করুন</label>
+              <div class="veh-dd" id="faultVehDropdownWrap">
+                <button type="button" id="faultVehDropdownBtn" class="veh-dd-btn">
+                  <span id="faultVehSelectedLabel">গাড়ি নির্বাচন করুন...</span>
+                  <span style="color:var(--muted);">▾</span>
+                </button>
+                <div id="faultVehDropdownMenu" class="veh-dd-menu hidden"></div>
+              </div>
+              <select id="faultVehicleSelect" required style="display:none;"></select>
+            </div>
+
             <textarea id="faultDesc" rows="3" required placeholder="গাড়ি চালানোর সময় যে ত্রুটি পেয়েছেন তা লিখুন..."></textarea>
             <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">ত্রুটি রিপোর্ট জমা দিন</button>
           </form>
@@ -829,12 +876,11 @@
       const todayStr = getLocalDateStr();
       return getUserLeaves(uid).find(l => todayStr >= l.startDate && todayStr <= l.endDate) || null;
     }
-    function isUserMoved(u) { return !!u.moveStatus; } // "মুভ" or "এটাচট"
+    function isUserMoved(u) { return !!u.moveStatus; }
     function isUserOnLeave(u) { return !!getActiveLeaveForUser(u.id); }
     function isUserOnCourse(u) { return !!u.inCourse; }
     function isUserSick(u) { return !!(u.isSick && u.sickType); }
     function isUserHospitalized(u) { return !!(u.isSick && u.sickType === "হাসপাতাল ভর্তি"); }
-    // Moved/Attached users are excluded from active manpower & present manpower
     function isUserPresent(u) { return !isUserMoved(u) && !isUserOnLeave(u) && !isUserOnCourse(u) && !isUserHospitalized(u); }
 
     function canDemoteAdmin(actor, target) {
@@ -844,7 +890,6 @@
       return true;
     }
 
-    // Bell Notification Panel (Strictly view notifications only)
     function renderNotificationPanel() {
       const todayStr = getLocalDateStr();
       const yesterdayStr = addDaysStr(todayStr, -1);
@@ -894,13 +939,13 @@
       setTimeout(() => $("welcomeScreen").remove(), 550);
     }, 1700);
 
-    // Light / Dark Theme Toggle (persisted in localStorage, defaults to eye-friendly light)
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("mt22_theme", theme);
       if ($("themeToggleBtn")) $("themeToggleBtn").textContent = theme === "dark" ? "☀️" : "🌙";
     }
-    const savedTheme = localStorage.getItem("mt22_theme"); applyTheme(savedTheme === "dark" ? "dark" : "light");
+    const savedTheme = localStorage.getItem("mt22_theme");
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
     if ($("themeToggleBtn")) {
       $("themeToggleBtn").onclick = () => {
         const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1125,7 +1170,6 @@
     function renderDashboard() {
       const approved = getApprovedMembers();
       const movedList = approved.filter(isUserMoved);
-      // Active manpower excludes Moved/Attached members
       const activeTotal = approved.filter(u => !isUserMoved(u));
       const present = activeTotal.filter(isUserPresent);
       const onLeave = activeTotal.filter(isUserOnLeave);
@@ -1169,7 +1213,6 @@
         toggleInlineDrill("drill-course", btn, $("courseStats"), "course:" + btn.dataset.courseName, `${btn.dataset.courseName} (${toBnDigit(list.length)} জন)`, memberRowsHtml(list));
       });
 
-      // Move / Attached Card
       $("moveTotalBadge").textContent = toBnDigit(movedList.length);
       const mvCount = movedList.filter(u => u.moveStatus === "মুভ").length;
       const atCount = movedList.filter(u => u.moveStatus === "এটাচট").length;
@@ -1404,8 +1447,83 @@
       $("movePageList").innerHTML = list.map((u, i) => `<div class="list-row"><div><strong>${toBnDigit(i+1)}। ${u.rank || ""} ${u.name || ""}</strong> (${u.armyNo || "-"})<div class="sub-muted">কোম্পানি: ${u.company || "-"} | মোবাইল: ${u.phone || "-"}</div></div><span class="pill pill-move">${u.moveStatus}</span></div>`).join("") || `<p class="sub-muted">বর্তমানে কেউ মুভ বা এটাচট-এ নেই</p>`;
     }
 
-    function renderVehicleTypeOptions() { $("vehTypeSelect").innerHTML = vehicleTypes.map(t => `<option value="${t.name}">${t.name}</option>`).join(""); }
-    function renderFaultVehicleOptions() { $("faultVehicleSelect").innerHTML = vehiclesData.map(v => `<option value="${v.id}">${v.typeName} — ${v.name} (${v.number})</option>`).join(""); }
+    function renderVehicleTypeOptions() {
+      $("vehTypeSelect").innerHTML = vehicleTypes.map(t => `<option value="${t.name}">${t.name}</option>`).join("");
+      const prevType = $("faultTypeFilter").value;
+      $("faultTypeFilter").innerHTML = `<option value="">সব ধরন</option>` + vehicleTypes.map(t => `<option value="${t.name}">${t.name}</option>`).join("");
+      if (prevType && vehicleTypes.some(t => t.name === prevType)) $("faultTypeFilter").value = prevType;
+    }
+
+    function getFilteredFaultVehicles() {
+      const typeVal = ($("faultTypeFilter")?.value || "").trim();
+      const q = ($("faultNumberSearch")?.value || "").trim().toLowerCase();
+      return vehiclesData.filter(v => {
+        if (typeVal && v.typeName !== typeVal) return false;
+        if (!q) return true;
+        return String(v.number || "").toLowerCase().includes(q) ||
+               String(v.name || "").toLowerCase().includes(q) ||
+               String(v.typeName || "").toLowerCase().includes(q);
+      });
+    }
+
+    function syncFaultVehicleSelection(vehId) {
+      const sel = $("faultVehicleSelect");
+      const v = vehiclesData.find(x => x.id === vehId);
+      if (v) {
+        sel.value = v.id;
+        $("faultVehSelectedLabel").innerHTML = `<strong>${v.name}</strong> <span class="mono" style="color:var(--accent);">(${v.number})</span> <span class="sub-muted">• ${v.typeName}</span>`;
+      } else {
+        sel.value = "";
+        $("faultVehSelectedLabel").textContent = "গাড়ি নির্বাচন করুন...";
+      }
+    }
+
+    function renderFaultVehicleOptions(autoPickFirst = false) {
+      const list = getFilteredFaultVehicles();
+      const sel = $("faultVehicleSelect");
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">নির্বাচন করুন</option>` + list.map(v => `<option value="${v.id}">${v.typeName} — ${v.name} (${v.number})</option>`).join("");
+
+      const menu = $("faultVehDropdownMenu");
+      menu.innerHTML = list.map(v => `
+        <div class="veh-dd-item ${v.id === sel.value ? 'active' : ''}" data-veh-id="${v.id}">
+          <div><strong>${v.name}</strong> <span class="sub-muted">• ${v.typeName}</span></div>
+          <span class="pill pill-teal mono">${v.number}</span>
+        </div>
+      `).join("") || `<div class="sub-muted" style="padding:8px 10px;">কোনো গাড়ি পাওয়া যায়নি</div>`;
+
+      menu.querySelectorAll(".veh-dd-item").forEach(item => {
+        item.onclick = () => {
+          syncFaultVehicleSelection(item.dataset.vehId);
+          menu.classList.add("hidden");
+          renderFaultVehicleOptions(false);
+        };
+      });
+
+      if (autoPickFirst && list.length > 0) {
+        syncFaultVehicleSelection(list[0].id);
+      } else if (list.some(v => v.id === currentVal)) {
+        syncFaultVehicleSelection(currentVal);
+      } else {
+        syncFaultVehicleSelection("");
+      }
+    }
+
+    $("faultTypeFilter").onchange = () => renderFaultVehicleOptions(true);
+    $("faultNumberSearch").oninput = () => {
+      const hasQuery = $("faultNumberSearch").value.trim().length > 0;
+      renderFaultVehicleOptions(hasQuery);
+      if (hasQuery) $("faultVehDropdownMenu").classList.remove("hidden");
+    };
+    $("faultVehDropdownBtn").onclick = (e) => {
+      e.stopPropagation();
+      renderFaultVehicleOptions(false);
+      $("faultVehDropdownMenu").classList.toggle("hidden");
+    };
+    document.addEventListener("click", (e) => {
+      const wrap = $("faultVehDropdownWrap");
+      if (wrap && !wrap.contains(e.target)) $("faultVehDropdownMenu").classList.add("hidden");
+    });
 
     $("addTypeForm").onsubmit = async (e) => { e.preventDefault(); const name = $("newVehicleType").value.trim(); if (!name) return; await addDoc(collection(db, "vehicleTypes"), { name }); $("newVehicleType").value = ""; showToast("প্রকার যোগ হয়েছে"); };
     $("addVehicleForm").onsubmit = async (e) => { e.preventDefault(); await addDoc(collection(db, "vehicles"), { typeName: $("vehTypeSelect").value, number: $("vehNumber").value.trim(), name: $("vehName").value.trim(), status: $("vehStatus").value }); $("vehNumber").value = ""; $("vehName").value = ""; showToast("গাড়ি যোগ হয়েছে"); };
@@ -1429,14 +1547,15 @@
         driverName: currentProfile.name, driverCompany: currentProfile.company,
         repaired: false, createdAt: Date.now(), createdText: new Date().toLocaleString("bn-BD")
       });
-      $("faultDesc").value = ""; showToast("ত্রুটি রিপোর্ট জমা হয়েছে");
+      $("faultDesc").value = ""; $("faultNumberSearch").value = ""; syncFaultVehicleSelection(""); renderFaultVehicleOptions(false); showToast("ত্রুটি রিপোর্ট জমা হয়েছে");
     };
 
     function renderFaults() {
       const isAdmin = !!currentProfile?.isAdmin;
-      const cardHtml = (f) => `<div class="list-row"><div><div><strong>${f.vehicleLabel}</strong> <span class="pill ${f.repaired ? 'pill-ok' : 'pill-warn'}">${f.repaired ? 'মেরামত হয়েছে' : 'অমীমাংসিত'}</span></div><div style="margin-top:2px;">${f.description}</div><div class="sub-muted" style="margin-top:2px;">চালক: ${f.driverRank} ${f.driverName} (${f.driverArmyNo}) | ${f.createdText || ""}</div></div><div style="display:flex; gap:5px;">${isAdmin && !f.repaired ? `<button type="button" class="btn btn-primary btn-sm btn-repair" data-fault-id="${f.id}">মেরামত হয়েছে</button>` : ""}${isAdmin ? `<button type="button" class="btn btn-danger btn-sm btn-del-fault" data-fault-id="${f.id}">ডিলিট</button>` : ""}</div></div>`;
+      const cardHtml = (f) => `<div class="list-row"><div><div><strong>${f.vehicleLabel}</strong> <span class="pill ${f.repaired ? 'pill-ok' : 'pill-warn'}">${f.repaired ? 'মেরামত হয়েছে' : 'অমীমাংসিত'}</span></div><div style="margin-top:2px;">${f.description}</div><div class="sub-muted" style="margin-top:2px;">চালক: ${f.driverRank} ${f.driverName} (${f.driverArmyNo}) | ${f.createdText || ""}</div></div><div style="display:flex; gap:5px;">${isAdmin && !f.repaired ? `<button type="button" class="btn btn-primary btn-sm btn-repair" data-fault-id="${f.id}">মেরামত হয়েছে</button>` : ""}${isAdmin && f.repaired ? `<button type="button" class="btn btn-ghost btn-sm btn-unrepair" data-fault-id="${f.id}">আনমার্ক করুন</button>` : ""}${isAdmin ? `<button type="button" class="btn btn-danger btn-sm btn-del-fault" data-fault-id="${f.id}">ডিলিট</button>` : ""}</div></div>`;
       $("faultsList").innerHTML = faultsData.map(cardHtml).join("") || `<p class="sub-muted">কোনো রেকর্ড নেই</p>`;
       document.querySelectorAll(".btn-repair").forEach(btn => btn.onclick = async () => { await updateDoc(doc(db, "faults", btn.dataset.faultId), { repaired: true, repairedAt: Date.now(), repairedAtText: new Date().toLocaleString("bn-BD") }); showToast("মেরামত মার্ক করা হয়েছে"); });
+      document.querySelectorAll(".btn-unrepair").forEach(btn => btn.onclick = async () => { await updateDoc(doc(db, "faults", btn.dataset.faultId), { repaired: false, repairedAt: null, repairedAtText: "" }); showToast("মেরামত মার্ক আনমার্ক করা হয়েছে"); });
       document.querySelectorAll(".btn-del-fault").forEach(btn => btn.onclick = async () => { if (!confirm("ত্রুটির রেকর্ড ডিলিট করবেন?")) return; await deleteDoc(doc(db, "faults", btn.dataset.faultId)); showToast("ডিলিট হয়েছে"); });
     }
 
